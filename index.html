@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FARAAAAH</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',Tahoma,sans-serif;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding-top:40px;
+  color:#fff;
+  background:url('background.jpg') no-repeat center center fixed;
+  background-size:cover;
+  position:relative;
+}
+
+body::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  z-index:0;
+}
+
+/* شاشة كلمة المرور */
+#login{
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(15px);
+  padding:50px 60px;
+  border-radius:25px;
+  text-align:center;
+  box-shadow:0 20px 60px rgba(0,0,0,.5);
+  margin-bottom:30px;
+  position:relative;
+  z-index:1;
+}
+#login h2{ margin-bottom:30px; }
+#login input{
+  width:220px;
+  padding:14px;
+  border-radius:12px;
+  border:none;
+  outline:none;
+  text-align:center;
+  font-size:16px;
+  margin-bottom:20px;
+}
+#login button{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(90deg,#ff5f7e,#ff758c);
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+
+/* المحتوى */
+#content{
+  display:none;
+  text-align:center;
+  position:relative;
+  z-index:1;
+}
+.images{
+  display:flex;
+  flex-direction:column;
+  gap:25px;
+  margin-top:30px;
+}
+
+/* تغليف الهدايا */
+.gift-wrapper{
+  position:relative;
+  width:300px;
+  height:450px;
+  cursor:pointer;
+  margin:auto;
+}
+
+.gift-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:20px;
+  filter:grayscale(0%);
+  transition: transform 1s ease;
+  z-index:1;
+  position:relative;
+}
+
+.gift-cover{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,#ff5f7e,#ff758c);
+  border-radius:20px;
+  z-index:2;
+  transition: transform 1s ease, opacity 1s ease;
+}
+
+/* عند الضغط يتحرك الغلاف للخارج */
+.gift-wrapper.open .gift-cover{
+  transform: rotateY(180deg) translateY(-100%);
+  opacity:0;
+}
+
+/* بوب-أب */
+#overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.7);
+  justify-content:center;
+  align-items:center;
+  z-index:3;
+}
+.popup{
+  background:#fff;
+  color:#333;
+  width:340px;
+  border-radius:24px;
+  padding:20px;
+  text-align:center;
+  position:relative;
+}
+.popup img{
+  width:100%;
+  height:380px;
+  object-fit:cover;
+  border-radius:18px;
+}
+
+/* أنيميشن ظهور الصورة */
+@keyframes popupFadeIn{
+  0%{
+    opacity:0;
+    transform: scale(0.7) rotate(-5deg);
+  }
+  60%{
+    opacity:1;
+    transform: scale(1.05) rotate(3deg);
+  }
+  100%{
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.popup img.show{
+  animation: popupFadeIn 0.8s ease forwards;
+}
+
+.popup p{
+  min-height:60px;
+  margin-top:10px;
+  font-size:16px;
+  text-align:center;
+  white-space: pre-wrap; /* يحافظ على المسافات */
+}
+.close{
+  position:absolute;
+  top:15px;
+  right:20px;
+  font-size:26px;
+  cursor:pointer;
+  color:white;
+}
+
+/* نص رومانسي أسفل الصفحة */
+#newYearText{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(10px);
+  padding:15px 25px;
+  border:2px solid #ff5f7e;
+  border-radius:15px;
+  color:white;
+  font-size:18px;
+  text-align:center;
+  box-shadow:0 5px 20px rgba(0,0,0,0.4);
+  z-index:5;
+}
+
+/* 📱 متجاوب للموبايل */
+@media (max-width:600px){
+  #login{ width:90%; padding:30px 20px; }
+  #login input{ width:100%; }
+  .gift-wrapper{ width:90%; height:auto; }
+  .gift-img{ height:auto; }
+  .popup{ width:90%; }
+  .popup img{ height:auto; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- كلمة المرور -->
+<div id="login">
+ <h2>التاريييييييييخ</h2>
+  <input id="password" placeholder="DD-MM-YYYY">
+  <br>
+  <button onclick="checkPassword()">دخول</button>
+</div>
+
+<!-- المحتوى -->
+<div id="content">
+  <h2>❤️ STAY WITH ME IN 2026 ❤️</h2>
+  <div class="images">
+    <div class="gift-wrapper" onclick="revealGift(this,'كنتي  محترمه  ازاى  ❤️')">
+      <div class="gift-cover"></div>
+      <img src="gift1.jpg" class="gift-img">
+    </div>
+    <div class="gift-wrapper" onclick="revealGift(this,'ابتسامتك  هنا  كانت  كل  حاجة  ✨')">
+      <div class="gift-cover"></div>
+      <img src="gift2.jpg" class="gift-img">
+    </div>
+    <div class="gift-wrapper" onclick="revealGift(this,'والجاي  أحلى  مع  بعض  💖')">
+      <div class="gift-cover"></div>
+      <img src="gift3.jpg" class="gift-img">
+    </div>
+    <div class="gift-wrapper" onclick="revealGift(this,'جمرررررر')">
+      <div class="gift-cover"></div>
+      <img src="gift4.jpg" class="gift-img">
+    </div>
+    <div class="gift-wrapper" onclick="revealGift(this,'لا دي تغفيله عادي')">
+      <div class="gift-cover"></div>
+      <img src="gift5.jpg" class="gift-img">
+    </div>
+  </div>
+</div>
+
+<!-- Popup -->
+<div id="overlay">
+  <div class="close" onclick="closePopup()">✖</div>
+  <div class="popup">
+    <img id="popupImg">
+    <p id="popupText"></p>
+  </div>
+</div>
+
+<!-- نص رومانسي أسفل الصفحة -->
+<div id="newYearText">
+  ❤️سنه جديده = حب جديد ❤️
+</div>
+
+<!-- موسيقى -->
+<audio id="music" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- صوت الكتابة -->
+<audio id="typeSound">
+  <source src="type.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const correctPassword = "12-10-2024";
+
+function checkPassword(){
+  const pass = document.getElementById("password").value;
+  const music = document.getElementById("music");
+
+  if(pass === correctPassword){
+    document.getElementById("login").style.display="none";
+    document.getElementById("content").style.display="block";
+
+    music.play().catch(()=>{
+      document.addEventListener("click", () => music.play(), { once:true });
+      document.addEventListener("touchstart", () => music.play(), { once:true });
+    });
+
+  }else{
+    alert(" احااااا غلط !! ");
+  }
+}
+
+function typeWriter(text, element){
+  let i=0;
+  let sound=document.getElementById("typeSound");
+  element.innerText="";
+  function type(){
+    if(i<text.length){
+      element.innerText+=text.charAt(i);
+      sound.currentTime=0;
+      sound.play();
+      i++;
+      setTimeout(type,50);
+    }
+  }
+  type();
+}
+
+function revealGift(wrapper,text){
+  if(!wrapper.classList.contains('open')){
+    wrapper.classList.add('open');
+    const img = wrapper.querySelector('.gift-img');
+    setTimeout(()=>{
+      openPopup(img,text);
+    },800);
+  }
+}
+
+function openPopup(img,text){
+  const popupImg = document.getElementById("popupImg");
+  popupImg.src = img.src;
+  popupImg.classList.remove("show");
+  void popupImg.offsetWidth;
+  popupImg.classList.add("show");
+
+  document.getElementById("overlay").style.display="flex";
+  typeWriter(text,document.getElementById("popupText"));
+}
+
+function closePopup(){
+  document.getElementById("overlay").style.display="none";
+}
+</script>
+
+</body>
+</html>
