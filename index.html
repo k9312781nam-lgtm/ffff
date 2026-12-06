@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FARAAAAH</title>
+<title>the end</title>
 
 <style>
 * {
@@ -336,6 +336,44 @@ body.sad-mode::before {
   }
 }
 
+
+/* كروت الصور المضافة قبل شرائح المرحلة الحزينة */
+.sad-memory-cards {
+  width: min(920px, 94%);
+  margin: 35px auto 10px;
+  padding: 20px 12px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  position: relative;
+  z-index: 3;
+}
+.sad-memory-card {
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 8px;
+  background: rgba(25,25,30,.62);
+  border: 1px solid rgba(255,255,255,.16);
+  box-shadow: 0 16px 42px rgba(0,0,0,.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.sad-memory-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 560px;
+  object-fit: contain;
+  border-radius: 14px;
+}
+@media(max-width:700px) {
+  .sad-memory-cards {
+    grid-template-columns: 1fr;
+    width: min(420px, 92%);
+    gap: 16px;
+  }
+}
+
 /* صور أول شريحتين في المرحلة الحزينة */
 .sad-photo-slide {
   overflow: hidden;
@@ -430,7 +468,7 @@ body.sad-mode::before {
 
 <!-- شاشة كلمة المرور -->
 <div id="login">
-  <h2>التارييييييييياريخ</h2>
+  <h2>التاريييخ</h2>
   <input id="password" placeholder="DD-MM-YYYY">
   <br>
   <button onclick="checkPassword()">دخول</button>
@@ -479,12 +517,20 @@ body.sad-mode::before {
     <!-- المطر -->
     <div id="rainLayer"></div>
 
+
+    <!-- كروت الصور المضافة قبل شرائح المرحلة الحزينة -->
+    <section class="sad-memory-cards" aria-label="ذكريات">
+      <div class="sad-memory-card"><img src="gift6.jpg" alt="ذكرى 1"></div>
+      <div class="sad-memory-card"><img src="gift7.jpg" alt="ذكرى 2"></div>
+      <div class="sad-memory-card"><img src="gift8.jpg" alt="ذكرى 3"></div>
+    </section>
+
     <!-- الشريحة الأولى -->
     <section class="sad-slide sad-photo-slide" id="sadStart">
       <img class="sad-bg-image" src="gift1.jpg" alt="">
       <div class="sad-card">
 
-        <div class="sad-icon">❤️‍🩹​</div>
+        <div class="sad-icon">❤️‍🩹</div>
 
         <h2>فاكرة لما كنا بنخطط لكل حاجة؟</h2>
 
@@ -515,19 +561,26 @@ and I never imagined they would become just memories.
 
         <div class="sad-icon">💔</div>
 
-        <h2>###########</h2>
+        <h2>مش كل حاجة بتكمل</h2>
 
         <p>
-#########################################
-###############        </p>
+الأماكن هي هي،
+والأغاني لسه موجودة،
+
+أصعب حاجة إن الذكريات تفضل حلوة
+حتى بعد ما الحكاية تخلص.
+        </p>
 
         <div class="sad-divider"></div>
 
         <p class="english-text">
-############################################
-#########################################
-#########################################
-#########################################
+Not everything we love is meant to last.
+
+The places are still the same,
+and the songs are still here,
+
+The hardest part is that memories remain beautiful,
+even after the story ends.
         </p>
 
       </div>
@@ -723,7 +776,7 @@ function closePopup() {
         });
 
         // تغيير النص السفلي
-        yearText.innerText = "❤️‍🩹​ go away in 2027 ❤️‍🩹​";
+        yearText.innerText = "❤️‍🩹 go away in 2027 ❤️‍🩹";
         yearText.classList.add("sad-mode");
 
       }
